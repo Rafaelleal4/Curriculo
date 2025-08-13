@@ -1,0 +1,156 @@
+/* ===== Reset e variáveis ===== */
+:root {
+  --cor-fundo: #0f172a;      /* slate-900 */
+  --cor-card: #0b1224;       /* tom escuro para cartões */
+  --cor-borda: #1e293b;      /* slate-800 */
+  --cor-texto: #e2e8f0;      /* slate-200 */
+  --cor-secundaria: #94a3b8; /* slate-400 */
+  --cor-acao: #38bdf8;       /* sky-400 */
+  --cor-acao-escura: #0ea5e9;/* sky-500 */
+  --raio: 16px;
+  --shadow: 0 8px 24px rgba(0,0,0,0.25);
+  --maxw: 980px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--cor-texto);
+  background: radial-gradient(1200px 800px at 70% -10%, #142043 0%, var(--cor-fundo) 60%);
+  line-height: 1.6;
+}
+
+/* ===== Layout ===== */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.secao {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+
+/* ===== Cabeçalho ===== */
+.site-header {
+  border-bottom: 1px solid var(--cor-borda);
+  background: linear-gradient(180deg, rgba(56,189,248,0.10), rgba(56,189,248,0.00));
+}
+.header-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 28px 0;
+}
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--cor-acao);
+  box-shadow: var(--shadow);
+}
+.subtitulo {
+  margin: 4px 0 6px;
+  font-weight: 600;
+}
+.tagline {
+  color: var(--cor-secundaria);
+  margin: 0 0 10px;
+}
+.links-rapidos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+}
+.links-rapidos a {
+  text-decoration: none;
+  color: var(--cor-texto);
+  padding: 6px 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+}
+.links-rapidos a:hover {
+  border-color: var(--cor-acao);
+  color: #fff;
+}
+
+/* ===== Tipografia ===== */
+h1 { font-size: 1.9rem; margin: 0; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.2rem; margin: 0 0 12px; }
+p { margin: 0 0 10px; }
+
+/* ===== Listas e linha do tempo ===== */
+.lista-inline {
+  display: flex;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+  margin: 8px 0 0;
+}
+.lista-inline a { color: var(--cor-acao); text-decoration: none; }
+.lista-inline a:hover { color: var(--cor-acao-escura); }
+
+.linha-do-tempo {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.linha-do-tempo > li {
+  position: relative;
+  padding-left: 34px;
+  margin: 18px 0;
+}
+.linha-do-tempo > li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 4px;
+  width: 24px; height: 24px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--cor-acao);
+  color: #00111a;
+  font-weight: 700;
+}
+.item-exp h4 { margin: 0 0 4px; }
+.periodo { color: var(--cor-secundaria); margin: 0 0 8px; }
+
+/* ===== Tabelas ===== */
+.tabela-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+caption {
+  text-align: left;
+  color: var(--cor-secundaria);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+thead th {
+  background: rgba(56,189,248,0.08);
+}
+tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+/* ===== Rodapé ===== */
+.site-footer { border-top: 1px solid var(--cor-borda); }
+.site-footer .container { padding: 16px 0; }
+.site-footer p { color: var(--cor-secundaria); margin: 0; text-align: center; }
